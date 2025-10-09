@@ -77,6 +77,14 @@
             "Data_MultiJet_2018C_JetHT": {"lumiInFb": 6.94,  "nameOnDAS": "/JetHT/Run2018C-UL2018_MiniAODv2_JMENanoAODv9-v1/NANOAOD"},
             "Data_MultiJet_2018D_JetHT": {"lumiInFb": 31.93, "nameOnDAS": "/JetHT/Run2018D-UL2018_MiniAODv2_JMENanoAODv9-v1/NANOAOD"}
         }
+    },
+    "2025C": {
+        "MC": {
+        },
+        "Data": {
+            "Data_MultiJet_2018C_JetMET0": {"lumiInFb": 1.0, "nameOnDAS": "/JetMET0/Run2025C-PromptReco-v1/NANOAOD"},
+            "Data_MultiJet_2018C_JetMET1": {"lumiInFb": 1.0, "nameOnDAS": "/JetMET1/Run2025C-PromptReco-v1/NANOAOD"}
+        }
     }
 }
 

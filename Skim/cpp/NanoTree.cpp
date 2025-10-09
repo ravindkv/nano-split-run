@@ -1,5 +1,6 @@
 #include "NanoTree.h"
 #include "Helper.h"
+#include "TLeaf.h"
 
 #include <iostream>
 #include <stdexcept>
@@ -113,7 +114,6 @@ void NanoTree::loadTree(std::vector<std::string> nanoFileList) {
             }
             fullPath = baseDir + fileName;
         }
-        std::cout<<fullPath<<std::endl;
         // Validate and open the file
         TFile* file = validateAndOpenFile(fullPath);
         if (!file) {
@@ -142,9 +142,14 @@ void NanoTree::loadTree(std::vector<std::string> nanoFileList) {
         std::cerr << "Error: No valid ROOT files were added to the TChain. Exiting.\n";
         return;
     }
-    // Set branch statuses as required for later processing
-    fChain->SetBranchStatus("*", false); // To be enabled in the processing class
+    // Default: keep everything off; processing class will enable as needed
+    fChain->SetBranchStatus("*", false);
     fChainRuns->SetBranchStatus("*", true);
+
+    eventsNotifier_ = std::make_unique<ChainNotifier>(fChain, "Events");
+    runsNotifier_   = std::make_unique<ChainNotifier>(fChainRuns, "Runs");
+    fChain->SetNotify(eventsNotifier_.get());
+    fChainRuns->SetNotify(runsNotifier_.get());
 }
 
 auto NanoTree::getEntries() const -> Long64_t {
@@ -155,67 +160,13 @@ auto NanoTree::getEntriesRuns() const -> Long64_t {
     return fChainRuns->GetEntries();
 }
 
-auto NanoTree::getEntry(Long64_t entry) -> Int_t {
-    return fChain->GetEntry(entry);
-}
-
-auto NanoTree::loadEntry(Long64_t entry) -> Long64_t {
-    if (!fChain) return EXIT_FAILURE;
-    Long64_t centry = fChain->LoadTree(entry);
-    if (centry < 0) return centry;
-
-    if (fChain->GetTreeNumber() != fCurrent_) {
-        fCurrent_ = fChain->GetTreeNumber();
-        const TFile* cur = fChain->GetCurrentFile();
-        const char* name = cur ? cur->GetName() : "<unknown>";
-        std::cout << "[Events] Switched to file #" << fCurrent_
-                  << ": " << name << '\n';
-    }
-    return centry;
-}
-
-auto NanoTree::loadEntryRuns(Long64_t entry) -> Long64_t {
-    if (!fChainRuns) return EXIT_FAILURE;
-    Long64_t centry = fChainRuns->LoadTree(entry);
-    if (centry < 0) return centry;
-
-    if (fChainRuns->GetTreeNumber() != fCurrentRuns_) {
-        fCurrentRuns_ = fChainRuns->GetTreeNumber();
-        const TFile* cur = fChainRuns->GetCurrentFile();
-        const char* name = cur ? cur->GetName() : "<unknown>";
-        std::cout << "[Runs]   Switched to file #" << fCurrentRuns_
-                  << ": " << name << '\n';
-    }
-    return centry;
-}
-
-
-// New member function: Enable a list of branches in fChain.
-void NanoTree::enableBranches(const std::vector<std::string>& branchNames, const std::string & context) {
-    for (const auto & branch : branchNames) {
-        fChain->SetBranchStatus(branch.c_str(), true);
-        if (globalFlags_.isDebug) {
-            std::cout << "Debug: Enabled branch '" << branch << "' in " << context << ".\n";
-        }
-    }
-}
-
-// New member function: Set branch addresses in fChain and store pointers in maps.
-void NanoTree::setBranchAddressForMap(const std::vector<std::string>& branchNames,
-                                        std::map<std::string, Bool_t>& valMap,
-                                        std::map<std::string, TBranch*>& branchMap,
-                                        const std::string & context) {
-    for (const auto & branch : branchNames) {
-        if (!fChain->GetListOfBranches()->FindObject(branch.c_str())) {
-            if (globalFlags_.isDebug) {
-                std::cerr << "Debug: Branch '" << branch << "' not found in " << context << ".\n";
-            }
-        } else {
-            fChain->SetBranchStatus(branch.c_str(), true);
-            fChain->SetBranchAddress(branch.c_str(), &valMap[branch], &branchMap[branch]);
-            if (globalFlags_.isDebug) {
-                std::cout << "Debug: Set branch address for '" << branch << "' in " << context << ".\n";
-            }
+void NanoTree::primeChain() {
+    if (!fChain) throw std::runtime_error("primeChain: fChain is null");
+    // Ensure a current tree exists (needed before SetBranchAddress on TChain)
+    if (fChain->GetTreeNumber() < 0 || !fChain->GetTree()) {
+        Long64_t rc = fChain->LoadTree(0);
+        if (rc < 0) {
+            throw std::runtime_error("primeChain: LoadTree(0) failed (rc=" + std::to_string(rc) + ")");
         }
     }
 }

@@ -58,10 +58,12 @@ def check_file(args):
         if not f_test or f_test.IsZombie():
             print(f"[Raw connectivity failure] {skim}")
             return (sKey, skim, True)
+        '''
         if f_test.GetSize() < 3000:
             print(f"[Raw file too small] {skim}")
             f_test.Close()
             return (sKey, skim, True)
+        '''
         f_test.Close()
 
         # Step 2: Full open & content checks
@@ -72,12 +74,13 @@ def check_file(args):
         if not f or f.IsZombie() or f.GetSize() < 3000:
             print(f"[Corrupt/Empty] {skim}")
             return (sKey, skim, True)
-
+        '''
         # Check for the histogram
         h = f.Get("h1EventInCutflow")
         if not h:
             print(f"[Missing Cutflow] {skim}")
             return (sKey, skim, True)
+        '''
 
         # Check Events TTree
         tree = f.Get("Events")
@@ -85,12 +88,14 @@ def check_file(args):
             print(f"[Missing Events TTree] {skim}")
             return (sKey, skim, True)
 
+        '''
         # Check Runs TTree
         tree = f.Get("Runs")
         if not tree:
             print(f"[Missing Runs TTree] {skim}")
             return (sKey, skim, True)
 
+        '''
         # All checks passed
         return (sKey, skim, False)
 

@@ -14,6 +14,7 @@ public:
     std::vector<std::string> getFilterList(const std::string& runPeriod) const;
     std::vector<std::string> getCommonTreeBranches() const;
     std::vector<std::string> getChannelTreeBranches() const;
+    std::vector<int> getRunsToSplit() const;
     std::vector<std::string> getCommonMCBranches() const;
     std::vector<std::string> getChannelMCBranches() const;
     std::vector<std::string> getTriggerList(const std::string& runPeriod) const;

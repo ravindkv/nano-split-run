@@ -16,6 +16,7 @@ class GlobalFlag{
         bool is2016Post;
         bool is2017;
         bool is2018;
+        bool is2025C;
 
 
         //Data or MC

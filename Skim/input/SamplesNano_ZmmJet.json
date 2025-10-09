@@ -47,6 +47,14 @@
             "Data_ZmmJet_2018C_DoubleMuon": {"lumiInFb": 6.94,  "nameOnDAS": "/DoubleMuon/Run2018C-UL2018_MiniAODv2_JMENanoAODv9-v1/NANOAOD"},
             "Data_ZmmJet_2018D_DoubleMuon": {"lumiInFb": 31.93, "nameOnDAS": "/DoubleMuon/Run2018D-UL2018_MiniAODv2_JMENanoAODv9-v1/NANOAOD"}
         }
+    },
+    "2025C": {
+        "MC": {
+        },
+        "Data": {
+            "Data_2025C_ZmmJet_Muon0": {"lumiInFb": 1.0, "nameOnDAS":"/Muon0/Run2025C-PromptReco-v1/NANOAOD"},
+            "Data_2025C_ZmmJet_Muon1": {"lumiInFb": 1.0, "nameOnDAS":"/Muon1/Run2025C-PromptReco-v1/NANOAOD"}
+        }
     }
 }
 

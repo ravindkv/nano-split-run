@@ -7,6 +7,7 @@ GlobalFlag::GlobalFlag(const std::string& outName) :
     is2016Post(false), 
     is2017(false), 
     is2018(false), 
+    is2025C(false), 
     isData(false), 
     isMC(false), 
     isZeeJet(false), 
@@ -25,6 +26,7 @@ GlobalFlag::GlobalFlag(const std::string& outName) :
     const std::string year2016PostStr = "2016Post";
     const std::string year2017Str     = "2017";
     const std::string year2018Str     = "2018";
+    const std::string year2025CStr     = "2025C";
 
     int yearCount = 0;
     if (outName.find(year2016PreStr) != std::string::npos) {
@@ -45,6 +47,11 @@ GlobalFlag::GlobalFlag(const std::string& outName) :
     if (outName.find(year2018Str) != std::string::npos) {
         is2018 = true;
         yearStr = year2018Str;
+        ++yearCount;
+    }
+    if (outName.find(year2025CStr) != std::string::npos) {
+        is2025C = true;
+        yearStr = year2025CStr;
         ++yearCount;
     }
     if (yearCount != 1) {
@@ -141,6 +148,7 @@ void GlobalFlag::printFlag(){
     if (is2016Post) std::cout << "is2016Post= true" << '\n';
     if (is2017    ) std::cout << "is2017    = true" << '\n';
     if (is2018    ) std::cout << "is2018    = true" << '\n';
+    if (is2025C    ) std::cout << "is2025C    = true" << '\n';
     if (isData    ) std::cout << "isData    = true" << '\n';
     if (isMC      ) std::cout << "isMC      = true" << '\n';
     if (isZeeJet  ) std::cout << "isZeeJet  = true" << '\n';

@@ -80,6 +80,9 @@
         "Flag_eeBadScFilter",
         "Flag_ecalBadCalibFilter"
     ]
-  }
+  },
+  "runsToSplit":[
+    393125
+  ]
 }
 

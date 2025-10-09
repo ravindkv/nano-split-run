@@ -27,6 +27,7 @@ public:
 protected:
     GlobalFlag& globalFlags_;
     std::vector<std::string> filterList_;
+    std::vector<int> runsToSplitList_;
     std::map<std::string, Bool_t> filterVals_;
     std::map<std::string, TBranch*> filterTBranches_;
 
@@ -36,6 +37,5 @@ protected:
 
     // Event loop
     void runEventLoop(NanoTree* nanoT, TFile* fout);
-
 };
 

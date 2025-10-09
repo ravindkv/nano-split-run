@@ -1,7 +1,7 @@
 # Skim/Inputs.py
 
 # Directory where skimmed files will be stored
-eosSkimDir = "/eos/user/r/rverma/www/public/nano-split-run3/Skim"
+eosSkimDir = "/eos/cms/store/group/phys_jetmet/rverma/nano-split-run/Skim"
 #eosSkimDir = "/eos/cms/store/group/phys_jetmet/rverma/cms-jerc-run2/Skim"
 #eosSkimDir = "root://hip-cms-se.csc.fi/store/user/rverma/cms-jerc-run2/Skim" 
 
@@ -11,15 +11,16 @@ Years = [
     #'2016Post',
     #'2017',
     #'2018',
+    "2025C"
     
 ]
 
 Channels = [
-    'ZeeJet',
-    'ZmmJet',
+    #'ZeeJet',
+    #'ZmmJet',
     'GamJet',
     #'GamJetFake',
-    'MultiJet',
+    #'MultiJet',
     #'Wqqe',
     #'Wqqm',
     #'DiJet',

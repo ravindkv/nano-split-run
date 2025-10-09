@@ -42,6 +42,12 @@ std::vector<std::string> ReadConfig::getCommonMCBranches() const {
     }
     return commonConfig_["commonMCBranches"].get<std::vector<std::string>>();
 }
+std::vector<int> ReadConfig::getRunsToSplit() const {
+    if (!commonConfig_.contains("runsToSplit")) {
+        return std::vector<int>();
+    }
+    return commonConfig_["runsToSplit"].get<std::vector<int>>();
+}
 
 std::vector<std::string> ReadConfig::getChannelMCBranches() const {
     if (!channelConfig_.contains("mcBranches")) {
