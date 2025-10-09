@@ -23,24 +23,8 @@ public:
 
     Long64_t getEntries() const;
     Long64_t getEntriesRuns() const;
-    Int_t getEntry(Long64_t entry);
-    Long64_t loadEntry(Long64_t entry);
-    Long64_t loadEntryRuns(Long64_t entry);
 
     void loadTree(std::vector<std::string> nanoFileList);
-
-    // Data access layer: enable branches and set branch addresses.
-    void enableBranches(const std::vector<std::string>& branchNames, const std::string & context);
-    void enableAllBranches();
-
-    // Fast-scan helpers
-    void enableOnlyRunBranch();          // Enable only 'run' and set its address
-    inline UInt_t currentRun() const { return run_; } // Access the last-read run value
-
-    void setBranchAddressForMap(const std::vector<std::string>& branchNames,
-                                std::map<std::string, Bool_t>& valMap,
-                                std::map<std::string, TBranch*>& branchMap,
-                                const std::string & context);
 
     TChain* fChain = new TChain("Events");   
     TChain* fChainRuns = new TChain("Runs");

@@ -40,44 +40,6 @@ void RunChannel::runEventLoop(NanoTree* nanoT, TFile* fout) {
     newTree->Write("", TObject::kOverwrite);
     std::cout << "nEvents_Skim = " << newTree->GetEntries() << "\n";
 }
-/*
-void RunChannel::runEventLoop(NanoTree* nanoT, TFile* fout) {
-    nanoT->primeChain();
-    fout->cd();
-
-    // Build selection string
-    std::ostringstream sel;
-    for (size_t i = 0; i < runsToSplitList_.size(); ++i) {
-        if (i) sel << " || ";
-        sel << "run==" << runsToSplitList_[i];
-    }
-    const std::string cut = sel.str();
-    std::cout << (cut.empty()
-        ? "[RunChannel] runsToSplit empty → copying ALL events.\n"
-        : "[RunChannel] Selection: " + cut + "\n");
-
-    // 1) Enable only what's needed for the cut and build an entry list
-    nanoT->fChain->SetBranchStatus("*", false);
-    nanoT->fChain->SetBranchStatus("run", true);               // formula input
-    nanoT->fChain->Draw(">>_elist_tmp", cut.c_str(), "entrylist");
-    auto* elist = dynamic_cast<TEntryList*>(gDirectory->Get("_elist_tmp"));
-    if (!elist) throw std::runtime_error("Failed to build TEntryList");
-    nanoT->fChain->SetEntryList(elist);                        // restrict entries
-
-    // 2) Enable all branches so they are copied, then copy entries in the list
-    nanoT->fChain->SetBranchStatus("*", true);
-    TTree* newTree = nanoT->fChain->CopyTree("");              // uses EntryList
-    if (!newTree) throw std::runtime_error("CopyTree with EntryList returned null");
-
-    newTree->SetAutoSave(0);
-    newTree->Write("", TObject::kOverwrite);
-    std::cout << "nEvents_Skim = " << newTree->GetEntries() << "\n";
-
-    // Cleanup (optional)
-    nanoT->fChain->SetEntryList(nullptr);
-    delete elist;
-}
-*/
 
 int RunChannel::Run(std::shared_ptr<NanoTree>& nanoT, ReadConfig &readConfig, TFile* fout) {
     fout->cd();

@@ -8,12 +8,9 @@
 #include <map>
 #include <chrono>
 #include <memory>
-#include <nlohmann/json.hpp>
 
 #include "NanoTree.h"
 #include "GlobalFlag.h"
-#include "HistCutflow.h"
-#include "Helper.h"
 #include "ReadConfig.h" // Include the new ReadConfig
 
 class RunChannel {
@@ -28,12 +25,8 @@ protected:
     GlobalFlag& globalFlags_;
     std::vector<std::string> filterList_;
     std::vector<int> runsToSplitList_;
-    std::map<std::string, Bool_t> filterVals_;
-    std::map<std::string, TBranch*> filterTBranches_;
 
     std::vector<std::string> trigList_;
-    std::map<std::string, Bool_t> trigVals_;
-    std::map<std::string, TBranch*> trigTBranches_;
 
     // Event loop
     void runEventLoop(NanoTree* nanoT, TFile* fout);
